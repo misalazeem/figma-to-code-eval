@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pricing — golden solution</title>
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --panel: #ffffff;
+      --panel-accent: #1a1f33;
+      --ink: #0b0f1a;
+      --ink-soft: #6b7280;
+      --ink-inverse: #f3f4f6;
+      --ink-inverse-soft: #9ca3af;
+      --brand-start: #6366f1;
+      --brand-end: #a855f7;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --hairline-dark: rgba(11, 15, 26, 0.08);
+      --radius: 18px;
+      --shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(99, 102, 241, 0.25), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(168, 85, 247, 0.2), transparent 60%),
+        var(--bg);
+      color: var(--ink-inverse);
+      min-height: 100vh;
+      padding: 64px 24px;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    header.hero h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    header.hero p {
+      color: var(--ink-inverse-soft);
+      font-size: 16px;
+      margin: 0 auto;
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 6px;
+    }
+
+    .billing-toggle button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-inverse-soft);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 120ms ease, color 120ms ease;
+    }
+
+    .billing-toggle button.is-active {
+      background: var(--panel);
+      color: var(--ink);
+    }
+
+    .billing-toggle .save-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+      margin-left: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .card.is-featured {
+      background: linear-gradient(160deg, var(--brand-start), var(--brand-end));
+      color: var(--ink-inverse);
+      transform: translateY(-8px);
+    }
+
+    @media (max-width: 880px) {
+      .card.is-featured { transform: none; }
+    }
+
+    .card.is-featured .feature-list li::before {
+      background: var(--ink-inverse);
+      color: var(--brand-end);
+    }
+
+    .badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--ink-inverse);
+    }
+
+    .tier-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .card.is-featured .tier-name {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 0;
+    }
+
+    .price .amount {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .price .period {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .card.is-featured .price .period {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .summary {
+      margin: 0;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .card.is-featured .summary {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 30px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--brand-start);
+      color: white;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cta {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms ease, background 120ms ease, color 120ms ease;
+      background: var(--ink);
+      color: var(--ink-inverse);
+      margin-top: auto;
+    }
+
+    .cta:hover { transform: translateY(-1px); }
+
+    .card.is-featured .cta {
+      background: var(--ink-inverse);
+      color: var(--brand-end);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--ink-inverse-soft);
+      font-size: 12px;
+      margin-top: 48px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>Simple pricing that grows with your team</h1>
+      <p>Pick a plan. Switch any time. Annual billing saves you two months.</p>
+      <div class="billing-toggle" role="tablist" aria-label="Billing period">
+        <button type="button" class="is-active" data-period="monthly" role="tab" aria-selected="true">Monthly</button>
+        <button type="button" data-period="annual" role="tab" aria-selected="false">
+          Annual<span class="save-pill">Save 17%</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <article class="card" data-tier="starter">
+        <p class="tier-name">Starter</p>
+        <p class="price">
+          <span class="amount" data-monthly="$9" data-annual="$7">$9</span>
+          <span class="period">/ month</span>
+        </p>
+        <p class="summary">For a solo builder shipping the first version.</p>
+        <ul class="feature-list">
+          <li>1 project</li>
+          <li>5 GB storage</li>
+          <li>Community support</li>
+          <li>Basic analytics</li>
+        </ul>
+        <button class="cta" type="button">Start with Starter</button>
+      </article>
+
+      <article class="card is-featured" data-tier="pro">
+        <span class="badge">Most popular</span>
+        <p class="tier-name">Pro</p>
+        <p class="price">
+          <span class="amount" data-monthly="$29" data-annual="$24">$29</span>
+          <span class="period">/ month</span>
+        </p>
+        <p class="summary">For small teams who need more room and faster help.</p>
+        <ul class="feature-list">
+          <li>10 projects</li>
+          <li>100 GB storage</li>
+          <li>Priority email support</li>
+          <li>Advanced analytics</li>
+          <li>Custom domains</li>
+        </ul>
+        <button class="cta" type="button">Upgrade to Pro</button>
+      </article>
+
+      <article class="card" data-tier="team">
+        <p class="tier-name">Team</p>
+        <p class="price">
+          <span class="amount" data-monthly="$79" data-annual="$66">$79</span>
+          <span class="period">/ month</span>
+        </p>
+        <p class="summary">For growing teams who care about audit trails and SSO.</p>
+        <ul class="feature-list">
+          <li>Unlimited projects</li>
+          <li>1 TB storage</li>
+          <li>Priority live chat</li>
+          <li>Role-based access</li>
+          <li>SSO &amp; audit log</li>
+        </ul>
+        <button class="cta" type="button">Talk to sales</button>
+      </article>
+    </div>
+
+    <footer>Prices in USD. Cancel any time.</footer>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.querySelector(".billing-toggle");
+      const buttons = toggle.querySelectorAll("button");
+      const prices = document.querySelectorAll(".price .amount");
+
+      function setPeriod(period) {
+        buttons.forEach(function (b) {
+          const isActive = b.dataset.period === period;
+          b.classList.toggle("is-active", isActive);
+          b.setAttribute("aria-selected", String(isActive));
+        });
+        prices.forEach(function (el) {
+          el.textContent = el.dataset[period];
+        });
+      }
+
+      toggle.addEventListener("click", function (e) {
+        const target = e.target.closest("button[data-period]");
+        if (!target) return;
+        setPeriod(target.dataset.period);
+      });
+    })();
+  </script>
+</body>
+</html>
